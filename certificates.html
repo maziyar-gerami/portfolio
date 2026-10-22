@@ -275,8 +275,15 @@
 </div>
 
 <footer>
-  <div>© 2025 Maziyar Gerami. All rights reserved.</div>
+  <div>
+    © <span id="current-year"></span> Maziyar Gerami. All rights reserved.
+  </div>
 </footer>
+
+<script>
+  document.getElementById('current-year').textContent =
+    new Date().getFullYear();
+</script>
 
 <script>
   function openModal(src) {
