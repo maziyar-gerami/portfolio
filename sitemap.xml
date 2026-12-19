@@ -1,27 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-    <url>
-        <loc>https://maziyar-gerami.ir/</loc>
-    </url>
-    <url>
-        <loc>https://maziyar-gerami.ir/articles.html</loc>
-    </url>
-    <url>
-        <loc>https://maziyar-gerami.ir/certificates.html</loc>
-    </url>
-    <url>
-        <loc>https://maziyar-gerami.ir/contact.html</loc>
-    </url>
-    <url>
-        <loc>https://maziyar-gerami.ir/education.html</loc>
-    </url>
-    <url>
-        <loc>https://maziyar-gerami.ir/experience.html</loc>
-    </url>
-    <url>
-        <loc>https://maziyar-gerami.ir/projects.html</loc>
-    </url>
-    <url>
-        <loc>https://maziyar-gerami.ir/resume.html</loc>
-    </url>
+  <url>
+    <loc>https://maziyar-gerami.ir/</loc>
+    <lastmod>2026-12-19</lastmod>
+  </url>
 </urlset>

@@ -1,87 +1,26 @@
-# Portfolio Website
+# Maziyar Gerami — Portfolio
 
-Welcome to my personal portfolio code repository.  
-This project contains the source code and assets for my portfolio website, designed to showcase my skills, experience, and projects as a software engineer.
+Static, single-page portfolio for Maziyar Gerami. It uses HTML, CSS, and vanilla JavaScript; there is no build step or dependency installation.
 
-## 📌 About
+## Run locally
 
-This portfolio is a modern and responsive website that highlights:
-- My professional background and expertise
-- Featured projects and contributions
-- Contact information and social links
+From the repository directory, start a local static server:
 
-The source code in this repo powers the public portfolio site for **Maziyar Gerami**, a Java Backend Developer with over 7+ years of experience in building scalable and maintainable backend systems using technologies like Java, Spring Boot, AWS, and clean architecture principles. :contentReference[oaicite:1]{index=1}
+```sh
+python3 -m http.server 8000
+```
 
-## 🚀 Live Demo
+Then open `http://localhost:8000/`. A local server keeps PDF previews and page routing closer to the deployed experience than opening the HTML file directly.
 
-> The live version of this portfolio is hosted on GitHub Pages (or your chosen hosting).  
-> Add the URL here once deployed.
+## Site files
 
-Example:  
-`https://maziyar-gerami.github.io/portfolio`
+- `index.html` contains the portfolio sections and structured metadata.
+- `css/style.css` contains the responsive light and dark themes.
+- `js/theme-init.js` applies the saved or operating-system theme before the page is styled.
+- `js/site.js` controls theme preference, section navigation, the mobile menu, and certificate previews.
+- `assets/` contains the existing portrait, résumé and CV PDFs, favicon, and certificate files.
+- `robots.txt` and `sitemap.xml` describe the canonical public page to crawlers.
 
-## 🧱 Tech Stack
+The existing section `.html` paths remain available and redirect to their matching section on the single-page portfolio. `thanks.html` remains the return page for the contact form.
 
-This project can be built using your preferred frontend stack. Typical technologies used for portfolio websites include:
-- HTML5 & CSS3
-- JavaScript (for interaction)
-- Static site generation or frameworks (optional)
-
-## 📂 Project Structure
-
-A typical portfolio project might include:
-
-
-portfolio/
-├── assets/ # Images, icons, and other media
-├── css/ # Styling files
-├── js/ # JavaScript for interactivity
-└── index.html # Main HTML page
-
-
-> Adjust the structure above based on your actual files.
-
-## 🛠️ Installation & Development
-
-To work on this repository locally:
-
-1. **Clone the repository**
-   ```bash
-   git clone https://github.com/maziyar-gerami/portfolio.git
-
-Open the project folder
-
-cd portfolio
-
-Install dependencies (if applicable)
-
-If your portfolio uses a build tool (like Node.js + a framework), run:
-
-npm install
-
-Run in development mode
-
-npm run dev
-
-Build for production
-
-npm run build
-✨ Customize
-
-To update your portfolio content:
-
-Personal Info: Edit your name, title, and bio
-
-Projects: Add or remove projects and links
-
-Skills & Experience: Update technical skills and work history
-
-Contact: Add social links and contact methods
-
-📄 License
-
-This repository is open-source and available under the MIT License.
-See the LICENSE file for details.
-
-Thanks for visiting! 👋
-If you find this repository useful or have suggestions, feel free to ⭐️ it!
+The contact form continues to use its existing FormSubmit endpoint. The domain is configured in `CNAME`; `.cpanel.yml` contains the existing cPanel deployment task.
