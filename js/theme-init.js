@@ -1,6 +1,7 @@
 (function () {
   var savedTheme = null;
   var savedLanguage = null;
+  var defaultLanguage = "en";
   var requestedTheme = null;
   var requestedLanguage = null;
   try {
@@ -33,7 +34,7 @@
   document.documentElement.dataset.theme = theme;
   var language = requestedLanguage === "fa" || requestedLanguage === "en"
     ? requestedLanguage
-    : (savedLanguage === "fa" ? "fa" : "en");
+    : (savedLanguage === "fa" ? "fa" : defaultLanguage);
   document.documentElement.lang = language;
   document.documentElement.dir = language === "fa" ? "rtl" : "ltr";
 })();
