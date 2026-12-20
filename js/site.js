@@ -6,14 +6,22 @@
   var menuButton = document.getElementById("menu-toggle");
   var navigation = document.getElementById("primary-navigation");
   var compactNavigation = window.matchMedia("(max-width: 1050px)");
+  var localization = window.PortfolioI18n;
+
+  function message(key, english) {
+    return localization ? localization.t(key) : english;
+  }
 
   function setTheme(theme, persist) {
     root.dataset.theme = theme;
     if (themeButton) {
       var isDark = theme === "dark";
       themeButton.setAttribute("aria-pressed", String(isDark));
-      themeButton.setAttribute("aria-label", "Switch to " + (isDark ? "light" : "dark") + " mode");
-      themeButton.textContent = isDark ? "Light mode" : "Dark mode";
+      var label = isDark ? message("theme.light", "Light mode") : message("theme.dark", "Dark mode");
+      themeButton.setAttribute("aria-label", isDark
+        ? message("theme.switchLight", "Switch to light mode")
+        : message("theme.switchDark", "Switch to dark mode"));
+      themeButton.textContent = label;
     }
     if (persist) {
       try {
@@ -28,6 +36,7 @@
 
   if (themeButton) {
     themeButton.addEventListener("click", function () {
+      if (localization) localization.clearQueryPreference("theme");
       setTheme(root.dataset.theme === "dark" ? "light" : "dark", true);
     });
   }
@@ -37,7 +46,29 @@
     navigation.dataset.open = String(isOpen);
     menuButton.setAttribute("aria-expanded", String(isOpen));
     var label = menuButton.querySelector(".menu-toggle__label");
-    if (label) label.textContent = isOpen ? "Close" : "Menu";
+    if (label) label.textContent = isOpen ? message("menu.close", "Close") : message("menu", "Menu");
+  }
+
+  function updateLocalizedChrome() {
+    if (themeButton) {
+      var isDark = root.dataset.theme === "dark";
+      themeButton.textContent = isDark ? message("theme.light", "Light mode") : message("theme.dark", "Dark mode");
+      themeButton.setAttribute("aria-label", isDark
+        ? message("theme.switchLight", "Switch to light mode")
+        : message("theme.switchDark", "Switch to dark mode"));
+    }
+    if (menuButton) {
+      var label = menuButton.querySelector(".menu-toggle__label");
+      if (label) label.textContent = menuButton.getAttribute("aria-expanded") === "true"
+        ? message("menu.close", "Close") : message("menu", "Menu");
+    }
+    var year = document.getElementById("current-year");
+    if (year) {
+      var date = new Date();
+      year.textContent = root.lang === "fa"
+        ? new Intl.DateTimeFormat("fa-IR-u-ca-persian", { year: "numeric" }).format(date)
+        : String(date.getFullYear());
+    }
   }
 
   function syncNavigation() {
@@ -98,7 +129,8 @@
   }
 
   var year = document.getElementById("current-year");
-  if (year) year.textContent = String(new Date().getFullYear());
+  if (year) updateLocalizedChrome();
+  document.addEventListener("portfolio:languagechange", updateLocalizedChrome);
 
   var dialog = document.getElementById("certificate-dialog");
   var dialogImage = document.getElementById("certificate-dialog-image");

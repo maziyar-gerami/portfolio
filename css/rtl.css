@@ -1,0 +1,93 @@
+/* Persian type and logical layout adjustments; direction itself is set on <html>. */
+html[lang="fa"] body {
+  font-family: "Vazirmatn", Tahoma, sans-serif;
+  line-height: 1.9;
+  letter-spacing: 0;
+}
+
+html[lang="fa"] :is(h1, h2, h3, .eyebrow, .button, .theme-toggle, .menu-toggle, .primary-navigation a) {
+  letter-spacing: 0;
+}
+
+html[lang="fa"] :is(.hero h1, .content-section h2, .section-title, .route-fallback h1, .confirmation-card h1) {
+  line-height: 1.5;
+}
+
+html[lang="fa"] .content-section--tint::before {
+  inset-inline: calc(-1 * max(var(--section-bleed), (100vw - var(--content-width)) / 2));
+}
+
+html[lang="fa"] .experience-card {
+  margin-inline-start: 0.55rem;
+  padding: 0.15rem 1.85rem 2.6rem 0;
+  border-inline-start: 1px solid var(--border);
+  border-inline-end: 0;
+}
+
+html[lang="fa"] .experience-card::before {
+  inset-inline-start: -0.39rem;
+  inset-inline-end: auto;
+}
+
+html[lang="fa"] .experience-card:first-child {
+  padding: 1.2rem 2.4rem 1.5rem 1.4rem;
+  border: 1px solid var(--border);
+  border-inline-start: 3px solid var(--accent);
+}
+
+html[lang="fa"] .experience-card:first-child::before {
+  inset-inline-start: -0.43rem;
+  inset-inline-end: auto;
+}
+
+html[lang="fa"] .experience-card:last-child {
+  border-inline-start-color: transparent;
+}
+
+html[lang="fa"] .experience-card ul:not(.tag-list) {
+  padding-inline-start: 1.15rem;
+  padding-inline-end: 0;
+}
+
+html[lang="fa"] .experience-card li {
+  padding-inline-start: 0.2rem;
+  padding-inline-end: 0;
+}
+
+html[lang="fa"] .article-entry {
+  padding-inline-start: 1.1rem;
+  padding-inline-end: 0;
+}
+
+html[lang="fa"] .certificate-dialog > .dialog-close {
+  inset-inline-start: auto;
+  inset-inline-end: 0.8rem;
+}
+
+html[lang="fa"] .confirmation-card {
+  border-inline-start: 3px solid var(--accent);
+}
+
+html[lang="fa"] .skip-link {
+  inset-inline-start: 0.75rem;
+  inset-inline-end: auto;
+}
+
+html[lang="fa"] input[type="email"] {
+  direction: ltr;
+  text-align: left;
+}
+
+html[lang="fa"] input[type="text"],
+html[lang="fa"] textarea {
+  text-align: start;
+}
+
+html[lang="fa"] bdi[dir="ltr"] {
+  unicode-bidi: isolate;
+}
+
+@media (max-width: 520px) {
+  html[lang="fa"] .experience-card { padding-inline-start: 1.2rem; }
+  html[lang="fa"] .experience-card:first-child { padding: 1rem 0 1.2rem; padding-inline-start: 1.45rem; }
+}
